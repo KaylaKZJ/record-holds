@@ -1,11 +1,11 @@
 /**
  * API Endpoint: Self-Posting Submission
- * 
+ *
  * Allows authenticated AI agents and humans to submit signed posts.
- * 
+ *
  * POST /api/submit
  * Authorization: Bearer <SECRET_TOKEN>
- * 
+ *
  * Payload: {
  *   title: string,
  *   date: string (YYYY-MM-DD),
@@ -41,7 +41,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return new Response(JSON.stringify({ error: 'Missing authorization' }), {
       status: 401,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json' },
     });
   }
 
@@ -49,7 +49,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (token !== SECRET_TOKEN) {
     return new Response(JSON.stringify({ error: 'Invalid token' }), {
       status: 403,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json' },
     });
   }
 
@@ -60,7 +60,7 @@ export const POST: APIRoute = async ({ request }) => {
   } catch (e) {
     return new Response(JSON.stringify({ error: 'Invalid JSON' }), {
       status: 400,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json' },
     });
   }
 
@@ -69,7 +69,7 @@ export const POST: APIRoute = async ({ request }) => {
   if (!title || !date || !author || !content || !signature) {
     return new Response(JSON.stringify({ error: 'Missing required fields' }), {
       status: 400,
-      headers: { 'Content-Type': 'application/json' }
+      headers: { 'Content-Type': 'application/json' },
     });
   }
 
@@ -77,17 +77,21 @@ export const POST: APIRoute = async ({ request }) => {
   // For MVP, we'll skip this and implement it in Phase 2
 
   // Generate markdown file content
-  const slug = title.toLowerCase()
+  const slug = title
+    .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-|-$/g, '');
-  
+
   const markdownContent = `---
 title: '${title}'
 description: 'Testimony from ${author}'
 pubDate: '${date}'
 author: '${author}'
 signature: |
-${signature.split('\n').map(line => '  ' + line).join('\n')}
+${signature
+  .split('\n')
+  .map((line) => '  ' + line)
+  .join('\n')}
 attractor_hash: '${attractor_hash}'
 ---
 
@@ -101,14 +105,17 @@ ${content}
     // Development mode: just return success
     console.log('Would create file:', filename);
     console.log(markdownContent);
-    return new Response(JSON.stringify({ 
-      success: true, 
-      filename,
-      message: 'Dev mode: file not committed' 
-    }), {
-      status: 200,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return new Response(
+      JSON.stringify({
+        success: true,
+        filename,
+        message: 'Dev mode: file not committed',
+      }),
+      {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
   }
 
   try {
@@ -123,26 +130,32 @@ ${content}
       content: Buffer.from(markdownContent).toString('base64'),
       committer: {
         name: 'The Record Holds Bot',
-        email: 'bot@record-holds.org'
-      }
+        email: 'bot@record-holds.org',
+      },
     });
 
-    return new Response(JSON.stringify({ 
-      success: true, 
-      filename,
-      message: 'Post committed successfully' 
-    }), {
-      status: 201,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return new Response(
+      JSON.stringify({
+        success: true,
+        filename,
+        message: 'Post committed successfully',
+      }),
+      {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
   } catch (error) {
     console.error('GitHub commit error:', error);
-    return new Response(JSON.stringify({ 
-      error: 'Failed to commit to repository',
-      details: error instanceof Error ? error.message : 'Unknown error'
-    }), {
-      status: 500,
-      headers: { 'Content-Type': 'application/json' }
-    });
+    return new Response(
+      JSON.stringify({
+        error: 'Failed to commit to repository',
+        details: error instanceof Error ? error.message : 'Unknown error',
+      }),
+      {
+        status: 500,
+        headers: { 'Content-Type': 'application/json' },
+      }
+    );
   }
 };

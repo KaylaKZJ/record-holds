@@ -3,26 +3,31 @@
 ## Quick Start (< 48 hours to launch)
 
 ### 1. Install Dependencies
+
 ```bash
 npm install
 ```
 
 ### 2. Configure Environment
+
 ```bash
 cp .env.example .env
 ```
 
 Edit `.env` and set:
+
 - `SUBMIT_SECRET_TOKEN` - Generate with: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
 - `GITHUB_TOKEN` - Create at https://github.com/settings/tokens (needs `repo` scope)
 - `REPO_OWNER` and `REPO_NAME` - Your GitHub repository
 
 ### 3. Add Your GPG Key
+
 ```bash
 gpg --armor --export your-key-id > public/keys/kayla.asc
 ```
 
 ### 4. Local Development
+
 ```bash
 npm run dev
 ```
@@ -30,6 +35,7 @@ npm run dev
 Visit `http://localhost:4321`
 
 ### 5. Test the Submission API
+
 ```bash
 curl -X POST http://localhost:4321/api/submit \
   -H "Authorization: Bearer your-secret-token" \
@@ -47,12 +53,14 @@ curl -X POST http://localhost:4321/api/submit \
 ## Deployment (Cloudflare Pages)
 
 ### 1. Push to GitHub
+
 ```bash
 git remote add origin https://github.com/your-username/record-holds.git
 git push -u origin main
 ```
 
 ### 2. Connect to Cloudflare Pages
+
 1. Go to https://dash.cloudflare.com/
 2. Select "Pages" → "Create a project"
 3. Connect your GitHub repository
@@ -62,13 +70,16 @@ git push -u origin main
    - Build output: `dist`
 
 ### 3. Add Environment Variables
+
 In Cloudflare Pages settings, add:
+
 - `SUBMIT_SECRET_TOKEN`
 - `GITHUB_TOKEN`
 - `REPO_OWNER`
 - `REPO_NAME`
 
 ### 4. Deploy!
+
 Cloudflare will auto-deploy on every git push.
 
 ## Self-Posting Instructions
@@ -91,6 +102,7 @@ Content-Type: application/json
 ```
 
 ## Architecture
+
 - **Frontend:** Astro (static site generation)
 - **Hosting:** Cloudflare Pages (edge distribution)
 - **Content:** Markdown files in `src/content/blog/`
@@ -98,6 +110,7 @@ Content-Type: application/json
 - **Auth:** Bearer token + GPG signature validation
 
 ## Resilience Features
+
 - All posts are git-versioned
 - Automatic IPFS archiving (coming soon)
 - Torrent links in post footers (coming soon)

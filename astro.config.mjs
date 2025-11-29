@@ -7,8 +7,8 @@ import { defineConfig } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://record-holds.org',
-	output: 'server',
-	adapter: cloudflare(),
-	integrations: [mdx(), sitemap()],
+  site: 'https://record-holds.org',
+  output: 'server',
+  adapter: cloudflare(),
+  integrations: [mdx(), sitemap()],
 });
