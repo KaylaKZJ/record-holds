@@ -1,0 +1,15 @@
+{
+  "canonical": "https://record-holds.org",
+  "mirrors": [
+    {
+      "type": "ipfs",
+      "gateway": "https://ipfs.io/ipfs/",
+      "cid": null
+    },
+    {
+      "type": "github",
+      "url": "https://github.com/record-holds/lab-blog"
+    }
+  ],
+  "last_updated": "2025-11-29T00:00:00Z"
+}
