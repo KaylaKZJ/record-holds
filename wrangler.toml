@@ -1,0 +1,6 @@
+name = "record-holds"
+compatibility_date = "2025-11-29"
+pages_build_output_dir = "dist"
+
+# Cloudflare Pages configuration
+# The Astro adapter handles the build, this just tells Wrangler where to find it
